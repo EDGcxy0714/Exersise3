@@ -1,0 +1,102 @@
+public class ERyder {
+    // Variables
+    private String bikeID;
+    private int batteryLevel;
+    private boolean isAvailable;
+    private double kmDriven;
+
+    // Default Constructor
+    public ERyder() {
+        this.bikeID = "UNKNOWN";
+        this.batteryLevel = 100;
+        this.isAvailable = true;
+        this.kmDriven = 0.0;
+    }
+
+    // Constructor with all parameters
+    public ERyder(String bikeID, int batteryLevel, boolean isAvailable, double kmDriven) {
+        this.bikeID = bikeID;
+        setBatteryLevel(batteryLevel); // Use setter for validation
+        this.isAvailable = isAvailable;
+        this.kmDriven = kmDriven;
+    }
+
+    // ride() method
+    public void ride() {
+        if (batteryLevel > 0 && isAvailable) {
+            System.out.println("Bike is available for ride.");
+        } else {
+            System.out.println("Bike is not available.");
+        }
+    }
+
+    // printBikeDetails() method
+    public void printBikeDetails() {
+        System.out.println("===== Bike Details =====");
+        System.out.println("Bike ID: " + bikeID);
+        System.out.println("Battery Level: " + batteryLevel + "%");
+        System.out.println("Is Available: " + (isAvailable ? "Yes" : "No"));
+        System.out.println("Kilometers Driven: " + kmDriven + " km");
+        System.out.println("========================");
+    }
+
+    // Getter and Setter methods
+    public String getBikeID() {
+        return bikeID;
+    }
+
+    public void setBikeID(String bikeID) {
+        this.bikeID = bikeID;
+    }
+
+    public int getBatteryLevel() {
+        return batteryLevel;
+    }
+
+    public void setBatteryLevel(int batteryLevel) {
+        if (batteryLevel >= 0 && batteryLevel <= 100) {
+            this.batteryLevel = batteryLevel;
+        } else {
+            System.out.println("Battery level must be between 0 and 100. Setting failed.");
+        }
+    }
+
+    public boolean isAvailable() {
+        return isAvailable;
+    }
+
+    public void setAvailable(boolean available) {
+        isAvailable = available;
+    }
+
+    public double getKmDriven() {
+        return kmDriven;
+    }
+
+    public void setKmDriven(double kmDriven) {
+        this.kmDriven = kmDriven;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        // Create an object using the default constructor
+        ERyder bike1 = new ERyder();
+        System.out.println("=== Bike created with default constructor ===");
+        bike1.printBikeDetails();
+
+        // Create an object using the parameterized constructor
+        ERyder bike2 = new ERyder("EBK-001", 85, true, 12.5);
+        System.out.println("\n=== Bike created with parameterized constructor ===");
+        bike2.ride(); // Call ride method
+        bike2.printBikeDetails(); // Call printBikeDetails method
+
+        // Test setting invalid battery level
+        System.out.println("\n=== Testing invalid battery level setter ===");
+        bike2.setBatteryLevel(150); // Should print an error
+        bike2.setBatteryLevel(-10); // Should print an error
+        bike2.setBatteryLevel(75);  // Valid setting
+        bike2.printBikeDetails();   // Check updated status
+    }
+}
